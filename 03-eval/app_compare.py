@@ -28,7 +28,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_PATH  = os.environ.get("BASE_PATH", os.path.join(ROOT, "models", "Qwen2.5-1.5B-Instruct"))
-TUNED_DIR  = os.environ.get("TUNED_DIR", os.path.join(ROOT, "02-微调", "outputs", "1_5b-qlora"))
+TUNED_DIR  = os.environ.get("TUNED_DIR", os.path.join(ROOT, "02-finetune", "outputs", "1_5b-qlora"))
 QUESTIONS = os.environ.get("QUESTIONS", os.path.join(HERE, "eval_questions.jsonl"))
 PORT = int(os.environ.get("PORT", "7860"))
 HOST = os.environ.get("HOST", "127.0.0.1")

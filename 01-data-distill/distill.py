@@ -5,7 +5,7 @@ distill.py —— 用「开源/合规教师模型」把产品资料蒸馏成客�
 
 思路（数据蒸馏，不是从零训模型）：
     读 product_profile.json（你的产品资料）→ 让教师模型据此生成「用户问 / 客服答」对话
-    → 写成 messages 格式 jsonl，直接喂给 02-微调/qlora_train.py。
+    → 写成 messages 格式 jsonl，直接喂给 02-finetune/qlora_train.py。
 
 教师来源（任选其一，都是 OpenAI 兼容接口）：
     A. 云端 API（最省事，演示直播常用）：

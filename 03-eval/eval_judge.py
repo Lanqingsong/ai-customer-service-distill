@@ -27,7 +27,7 @@ from peft import PeftModel
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_PATH  = os.environ.get("BASE_PATH", os.path.join(ROOT, "models", "Qwen2.5-1.5B-Instruct"))
-TUNED_DIR  = os.environ.get("TUNED_DIR", os.path.join(ROOT, "02-微调", "outputs", "1_5b-qlora"))
+TUNED_DIR  = os.environ.get("TUNED_DIR", os.path.join(ROOT, "02-finetune", "outputs", "1_5b-qlora"))
 QUESTIONS  = os.environ.get("QUESTIONS", os.path.join(HERE, "eval_questions.jsonl"))
 JUDGE_PATH = os.environ.get("JUDGE_PATH", BASE_PATH)
 OUT_MD    = os.environ.get("OUT_MD",  os.path.join(HERE, "outputs", "eval_report.md"))

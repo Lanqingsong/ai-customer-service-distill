@@ -25,27 +25,27 @@ pip install "torch==2.7.1+cu118" --index-url https://download.pytorch.org/whl/cu
 pip install -r requirements.lock.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 # 1) 预置模型（魔搭国内 CDN，无需翻墙）
-python 02-微调/download_model.py
+python 02-finetune/download_model.py
 
 # 2) 数据蒸馏（直播：填教师 key 真调；或跳过用已蒸馏数据）
-TEACHER_API_KEY=sk-xxx python 01-数据蒸馏/distill.py
-#    不蒸馏也能跑：01-数据蒸馏/customer_service.jsonl 已入库
+TEACHER_API_KEY=sk-xxx python 01-data-distill/distill.py
+#    不蒸馏也能跑：01-data-distill/customer_service.jsonl 已入库
 
 # 3) 微调（4070 约 1-3 分钟）
-python 02-微调/qlora_train.py --smoke   # 先冒烟 1 步
-python 02-微调/qlora_train.py           # 正式训练
+python 02-finetune/qlora_train.py --smoke   # 先冒烟 1 步
+python 02-finetune/qlora_train.py           # 正式训练
 
 # 4) 评测对比
-python 03-评测/eval_judge.py            # 打分报告
-python 03-评测/app_compare.py           # 浏览器两栏对比（http://127.0.0.1:7860）
+python 03-eval/eval_judge.py            # 打分报告
+python 03-eval/app_compare.py           # 浏览器两栏对比（http://127.0.0.1:7860）
 ```
 
 ## 仓库结构
 
 ```
-01-数据蒸馏/   product_profile.json(示例产品) · distill.py(直播蒸馏) · customer_service.jsonl(已蒸馏备用)
-02-微调/       qlora_train.py(1.5B QLoRA,含--smoke) · download_model.py(魔搭下载)
-03-评测/       eval_judge.py(本地裁判打分) · app_compare.py(零依赖对比页) · eval_questions.jsonl
+01-data-distill/   product_profile.json(示例产品) · distill.py(直播蒸馏) · customer_service.jsonl(已蒸馏备用)
+02-finetune/       qlora_train.py(1.5B QLoRA,含--smoke) · download_model.py(魔搭下载)
+03-eval/       eval_judge.py(本地裁判打分) · app_compare.py(零依赖对比页) · eval_questions.jsonl
 PREPARE.md     国内镜像 / 环境 / 模型预置 / 30分钟直播流程
 requirements.lock.txt   锁定依赖版本（避免 TRL API 漂移）
 ```
@@ -54,7 +54,7 @@ requirements.lock.txt   锁定依赖版本（避免 TRL API 漂移）
 
 - **方法本质**：是「数据蒸馏 + 微调」，不是从随机初始化 pretrain 一个小模型（后者是 MiniMind 的路线）。我们借开源教师**造数据**、用消费级卡**微调出可用产品模型**，更务实。
 - **合规前置**：最终产品模型只用开源底座；闭源商业 API 仅用于生成训练数据，不进入产品模型本身。
-- **换你自己的产品**：把 `01-数据蒸馏/product_profile.json` 换成你的产品资料，重跑蒸馏→微调即可。
+- **换你自己的产品**：把 `01-data-distill/product_profile.json` 换成你的产品资料，重跑蒸馏→微调即可。
 
 ## 国内网络说明
 

@@ -7,7 +7,7 @@ qlora_train.py —— 在 RTX 4070(12G) 上用 QLoRA 微调 Qwen2.5-1.5B-Instruc
     torch, transformers, peft, trl, datasets, bitsandbytes
 （已验证环境见 PREPARE.md；依赖锁版本见 requirements.lock.txt）
 
-数据：默认用 ../01-数据蒸馏/customer_service.jsonl（产品客服对话，messages 格式）。
+数据：默认用 ../01-data-distill/customer_service.jsonl（产品客服对话，messages 格式）。
 模型：Qwen2.5-1.5B-Instruct（Instruct 基座，魔搭下载到本地 models/）。
 训练目标：把通用底座变成「懂知了云笔记的专属客服」——肉眼可见的差距。
 
@@ -50,7 +50,7 @@ parser.add_argument("--smoke", action="store_true", help="只跑 1 步，验证�
 args = parser.parse_args()
 
 MODEL_PATH = os.environ.get("MODEL_PATH", os.path.join(REPO_ROOT, "models", "Qwen2.5-1.5B-Instruct"))
-DATA_PATH = os.environ.get("DATA_PATH", os.path.join(REPO_ROOT, "01-数据蒸馏", "customer_service.jsonl"))
+DATA_PATH = os.environ.get("DATA_PATH", os.path.join(REPO_ROOT, "01-data-distill", "customer_service.jsonl"))
 MAX_SEQ = 2048
 OUT_DIR = os.environ.get("OUT_DIR", os.path.join(HERE, "outputs", "1_5b-qlora"))
 

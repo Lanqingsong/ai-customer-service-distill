@@ -3,9 +3,9 @@
 """用 ModelScope 下载模型到本地（HF 被墙时走魔搭国内 CDN，可断点续传）。
 
 用法（在仓库根目录执行）：
-    python 02-微调/download_model.py                          # 默认下 Qwen2.5-1.5B-Instruct 到 <仓库根>/models/
-    REPO_ID=Qwen/Qwen2.5-3B-Instruct python 02-微调/download_model.py
-    MODEL_LOCAL_DIR=/abs/path python 02-微调/download_model.py
+    python 02-finetune/download_model.py                          # 默认下 Qwen2.5-1.5B-Instruct 到 <仓库根>/models/
+    REPO_ID=Qwen/Qwen2.5-3B-Instruct python 02-finetune/download_model.py
+    MODEL_LOCAL_DIR=/abs/path python 02-finetune/download_model.py
 """
 import os
 

@@ -21,12 +21,12 @@
 |---|---|---|
 | 全部 `.py` / `.md` / `.json` / `.jsonl` | ✅ git 已带 | 直接 clone |
 | 模型权重 `models/Qwen2.5-1.5B-Instruct` | ❌ 被 `.gitignore` 排除 | 需预置（见下） |
-| 训练产物 `02-微调/outputs/...` | ❌ 排除 | 现场训练生成 |
+| 训练产物 `02-finetune/outputs/...` | ❌ 排除 | 现场训练生成 |
 | Python 环境（torch 等） | ❌ | 现场 `pip install` |
 
 **唯一硬断点 = 模型权重**。两件解决方式（直播前做，别现场处理）：
 1. **最稳**：从你本机把 `models/Qwen2.5-1.5B-Instruct`（约 3G）拷到目标机 `<仓库根>/models/` 同路径；
-2. **联网**：目标机跑 `python 02-微调/download_model.py`（走魔搭国内 CDN，断点续传）。
+2. **联网**：目标机跑 `python 02-finetune/download_model.py`（走魔搭国内 CDN，断点续传）。
 
 ## 二、环境准备（直播前装好，别现场装）
 
@@ -37,7 +37,7 @@ pip install "torch==2.7.1+cu118" --index-url https://download.pytorch.org/whl/cu
 pip install -r requirements.lock.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 # 2) 预置模型到 <仓库根>/models/Qwen2.5-1.5B-Instruct
-python 02-微调/download_model.py          # 默认走魔搭，无需翻墙
+python 02-finetune/download_model.py          # 默认走魔搭，无需翻墙
 #    方式 B：直接把本机 models/ 下对应目录拷到目标机同路径（你控制的两台机之间最省事）
 
 # 3) 验证 GPU 可见
@@ -52,9 +52,9 @@ python -c "import torch; print(torch.cuda.is_available(), torch.__version__)"
 |---|---|---|
 | 0–3′ | 开场：为什么要有自己的 AI 客服 | 口播（讲清"蒸馏造数 + 微调"不是从零训模型）|
 | 3–7′ | 概念图：数据蒸馏 vs 模型蒸馏 + 整体架构 | 图示（教师→数据→微调→评测）|
-| 7–15′ | **Step1 数据蒸馏** | 展示 `product_profile.json` → `python 01-数据蒸馏/distill.py`（填 key 真调）；若网络不稳，直接用已入库的 `customer_service.jsonl` |
-| 15–23′ | **Step2 微调** | `python 02-微调/qlora_train.py --smoke` 先冒烟，再 `python 02-微调/qlora_train.py` 正式（4070 约 1–3 分钟）|
-| 23–28′ | **Step3 评测** | `python 03-评测/app_compare.py` 开浏览器两栏对比；`python 03-评测/eval_judge.py` 出打分报告 |
+| 7–15′ | **Step1 数据蒸馏** | 展示 `product_profile.json` → `python 01-data-distill/distill.py`（填 key 真调）；若网络不稳，直接用已入库的 `customer_service.jsonl` |
+| 15–23′ | **Step2 微调** | `python 02-finetune/qlora_train.py --smoke` 先冒烟，再 `python 02-finetune/qlora_train.py` 正式（4070 约 1–3 分钟）|
+| 23–28′ | **Step3 评测** | `python 03-eval/app_compare.py` 开浏览器两栏对比；`python 03-eval/eval_judge.py` 出打分报告 |
 | 28–30′ | 总结 + 仓库地址 + "换你自己的产品资料即可复现" | 口播 |
 
 > 直播提示：`--smoke` 只跑 1 步，用来在观众面前确认环境/路径无误；正式训练观感最好。若时间紧，蒸馏可直接用已蒸馏数据集，把时间留给微调与评测两个"看得见效果"的环节。
@@ -69,6 +69,6 @@ python -c "import torch; print(torch.cuda.is_available(), torch.__version__)"
 
 ## 五、换你自己的产品
 
-1. 改 `01-数据蒸馏/product_profile.json` 为你的产品资料；
+1. 改 `01-data-distill/product_profile.json` 为你的产品资料；
 2. 重跑 `distill.py` 生成你的客服数据（或直接手改 `customer_service.jsonl`）；
 3. 重跑微调与评测即可。代码零改动。
