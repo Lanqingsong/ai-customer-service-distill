@@ -1,15 +1,14 @@
-# 本仓库验证环境的精确锁定版本（RTX 4070 12G 实测跑通 1.5B QLoRA / 评测 / 对比页）
-# 用途：换环境复现时 pip install -r requirements.lock.txt 即可得到一致依赖栈，避免 TRL/transformers
-#       API 漂移（TRL 1.10 已移除旧 API：tokenizer= / dataset_text_field= / max_seq_length=）。
+# 已验证依赖栈（RTX 4070 12G 实测：1.5B QLoRA / 评测 / 对比页）
+# 用途：换环境复现时作为版本参考，避免 TRL / transformers API 漂移。
 #
-# 安装顺序（cu118 示例；按你机器 CUDA 驱动改 cu121 / cu124 并对应 torch wheel）：
-#   pip install "torch==2.7.1+cu118" --index-url https://download.pytorch.org/whl/cu118
-#   pip install -r requirements.lock.txt
-# 国内镜像：上面两条都可叠加 -i https://pypi.tuna.tsinghua.edu.cn/simple 提速。
-# 其他 CUDA：把上面 torch 的 cu118 换成 cu121 / cu124 并从对应 index 安装即可。
+# ⚠️ 本仓库不强制重装 torch。请使用你机器上已有的 PyTorch + CUDA 环境。
+#    仅当你尚未安装 torch 时，再去 https://pytorch.org/get-started/locally/
+#    按你的 CUDA 版本选择对应命令安装（切勿盲目套用某个 cuXXX wheel）。
+#    安装其余依赖：pip install -r requirements.lock.txt
+#    国内镜像可叠加：-i https://pypi.tuna.tsinghua.edu.cn/simple 提速。
 
 # 核心训练/评测栈（已验证）
-torch==2.7.1+cu118
+# torch==2.7.1+cu118   # ← 验证环境版本；请使用你已有的 torch，勿强制重装
 transformers==4.57.3
 datasets==5.0.1
 accelerate==1.14.0

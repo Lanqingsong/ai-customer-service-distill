@@ -1,0 +1,14 @@
+# Core dependencies for this repo.
+# We intentionally do NOT pin or reinstall torch — use your existing PyTorch + CUDA
+# environment. If you lack torch, install a build matching your CUDA from
+# https://pytorch.org/get-started/locally/ (do not blindly copy a cu118 wheel).
+
+transformers==4.57.3
+datasets==5.0.1
+accelerate==1.14.0
+peft==0.20.0
+trl==1.10.0
+bitsandbytes==0.50.0
+
+# Optional — only needed for Step 1 (data distillation via a teacher API client):
+# openai>=1.30
