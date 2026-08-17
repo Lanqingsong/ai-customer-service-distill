@@ -1,0 +1,56 @@
+{
+  "product_name_zh": "知了云笔记（Zhiliao Cloud Notes）",
+  "product_name_en": "Zhiliao Cloud Notes",
+  "positioning_zh": "面向个人与团队的云端笔记与知识库工具：多端实时同步、协作空间、AI 总结、网页剪藏、Markdown 导出、历史版本回滚。",
+  "positioning_en": "A cloud note-taking and knowledge-base tool for individuals and teams: real-time multi-device sync, collaborative spaces, AI summaries, web clipping, Markdown export, and version history.",
+
+  "core_features": [
+    "多端同步：Windows / macOS / Web / iOS / Android 实时同步",
+    "协作空间：邀请成员，支持评论、@提醒、权限（查看 / 编辑 / 管理）",
+    "AI 总结：自动总结长文、会议纪要，可一键生成待办",
+    "网页剪藏：浏览器插件一键保存网页为正文笔记",
+    "导出：Markdown / PDF / HTML 三种格式",
+    "历史版本：每次编辑自动存版本，可对比、可回滚",
+    "端到端加密：可选，团队版/专业版可开启，密钥仅用户持有"
+  ],
+
+  "pricing_zh": {
+    "免费版": "单设备使用，500 篇笔记上限，无协作、无 AI、无导出（仅复制）",
+    "专业版": "¥25/月 或 ¥199/年；多端同步、协作（最多 5 人）、AI 总结、导出、历史版本",
+    "团队版": "¥69/月 或 ¥599/年；无限成员、权限管理、端到端加密、优先客服"
+  },
+  "pricing_en": {
+    "Free": "Single device, 500-note limit, no collaboration/AI/export (copy only)",
+    "Pro": "¥25/mo or ¥199/yr; multi-device sync, collaboration (up to 5), AI summary, export, version history",
+    "Team": "¥69/mo or ¥599/yr; unlimited members, role management, E2E encryption, priority support"
+  },
+
+  "refund_zh": "年付套餐 7 天内未使用可无理由退款；月付随时取消续费，已付当月不退；退款原路返回，1-3 个工作日到账。",
+  "refund_en": "Annual plans are refundable within 7 days if unused; monthly plans can cancel auto-renew anytime (current month not refunded); refunds go back to original payment method in 1-3 business days.",
+
+  "security_zh": "传输层 TLS 1.3，静态存储 AES-256；端到端加密（团队版）密钥仅用户持有，服务端不可读；默认不将用户笔记用于模型训练；仅当用户主动开启「改进模型」开关且内容已脱敏时才可能用于训练。",
+  "security_en": "TLS 1.3 in transit, AES-256 at rest; E2E encryption (Team plan) keeps keys user-only and server unreadable; by default user notes are NOT used for model training; only if the user explicitly enables 'Improve the model' (with content de-identified) may data be used.",
+
+  "platforms_zh": "支持 Windows / macOS / Web / iOS / Android；暂不支持 Linux 原生客户端（可用 Web 版）。",
+  "platforms_en": "Windows / macOS / Web / iOS / Android; no native Linux client yet (Web app works).",
+
+  "out_of_scope_zh": "不做项目管理甘特图、不做即时通讯聊天、不做代码托管；笔记正文 Markdown 为主，不内嵌运行代码。",
+  "out_of_scope_en": "No Gantt project management, no IM chat, no code hosting; notes are Markdown-first and do not execute code.",
+
+  "common_qa_seed_zh": [
+    "你们产品是做什么的？",
+    "免费版和专业版有什么区别？",
+    "专业版和团队版怎么选？",
+    "怎么邀请同事一起协作？",
+    "怎么把笔记导出成 PDF？",
+    "我的笔记安全吗？会被拿去训练吗？",
+    "支持 Linux 吗？",
+    "怎么开启端到端加密？",
+    "误删了笔记能恢复吗？历史版本怎么回滚？",
+    "网页剪藏插件怎么用？",
+    "AI 总结怎么用？收费吗？",
+    "怎么退款？",
+    "换设备后笔记还在吗？",
+    "账号能在几台设备同时登录？"
+  ]
+}

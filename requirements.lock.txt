@@ -1,0 +1,22 @@
+# 本仓库验证环境的精确锁定版本（RTX 4070 12G 实测跑通 1.5B QLoRA / 评测 / 对比页）
+# 用途：换环境复现时 pip install -r requirements.lock.txt 即可得到一致依赖栈，避免 TRL/transformers
+#       API 漂移（TRL 1.10 已移除旧 API：tokenizer= / dataset_text_field= / max_seq_length=）。
+#
+# 安装顺序（cu118 示例；按你机器 CUDA 驱动改 cu121 / cu124 并对应 torch wheel）：
+#   pip install "torch==2.7.1+cu118" --index-url https://download.pytorch.org/whl/cu118
+#   pip install -r requirements.lock.txt
+# 国内镜像：上面两条都可叠加 -i https://pypi.tuna.tsinghua.edu.cn/simple 提速。
+# 其他 CUDA：把上面 torch 的 cu118 换成 cu121 / cu124 并从对应 index 安装即可。
+
+# 核心训练/评测栈（已验证）
+torch==2.7.1+cu118
+transformers==4.57.3
+datasets==5.0.1
+accelerate==1.14.0
+peft==0.20.0
+trl==1.10.0
+bitsandbytes==0.50.0
+
+# 蒸馏辅助（可选）：仅「直播蒸馏」环节需要调用教师 API；训练/评测不需要。
+#   pip install openai>=1.30
+# 评测/对比页用标准库 http.server，不需要 gradio；本地 LLM 裁判用的是本机开源模型，不依赖 openai。

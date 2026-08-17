@@ -1,0 +1,21 @@
+# ===== 大文件 / 模型 / 产物（不入库；服务器上预置或现场生成）=====
+models/
+02-微调/outputs/
+03-评测/outputs/
+*.gguf
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# ===== 环境 / 密钥 =====
+.env
+.venv/
+env/
+.envrc
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
