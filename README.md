@@ -6,13 +6,53 @@
 
 ---
 
-## English Overview
+## English
 
-**Distill your own AI customer-service model from 0 to 1** — a 30-minute, consumer-GPU (RTX 4070 / 12GB) course.
+# Distill Your Own AI Customer-Service Model — From 0 to 1
+*30-minute course · consumer GPU (RTX 4070 / 12GB) · Bilibili live demo*
 
-We use an **open-source teacher model** to *distill* your product docs into customer-service dialogue data, then **fine-tune** a ready-made base (Qwen2.5-1.5B) on a consumer GPU to get *your own* AI support agent. Full pipeline: **data distillation → fine-tuning → evaluation**, fully offline-friendly, with China-accessible mirrors, runnable live in 30 minutes.
+Use an **open-source teacher model** to *distill* your product docs into customer-service dialogue data, then **fine-tune** a ready-made base (Qwen2.5-1.5B) on a consumer GPU to get *your own* AI support agent.
 
-Compliance-first: the student model is built only from an open-source base (Qwen2.5, Apache-2.0); no closed commercial APIs (GPT/Claude) are used to build the product model. Teacher APIs (e.g. DeepSeek) are used solely to *generate training data*.
+**Full pipeline:** data distillation → fine-tuning → evaluation — fully offline-friendly, with China-accessible mirrors, runnable live in 30 minutes.
+
+### What you'll build
+A small, fine-tuned Qwen2.5-1.5B model that answers questions about *your* product, trained entirely on a single consumer GPU.
+
+### Pipeline
+1. **Data distillation** — `01-data-distill/distill.py` turns `product_profile.json` into `customer_service.jsonl` (a pre-distilled sample is included).
+2. **Fine-tuning** — `02-finetune/qlora_train.py` runs QLoRA on a 4070 (~1–3 min). Use `--smoke` to dry-run one step first.
+3. **Evaluation** — `03-eval/eval_judge.py` scores base vs. tuned; `03-eval/app_compare.py` opens a two-pane browser comparison.
+
+### Quick start (China mirrors)
+```bash
+conda create -n ft python=3.11 -y && conda activate ft
+pip install "torch==2.7.1+cu118" --index-url https://download.pytorch.org/whl/cu118
+pip install -r requirements.lock.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+python 02-finetune/download_model.py            # Qwen2.5-1.5B via ModelScope (no proxy needed)
+TEACHER_API_KEY=sk-xxx python 01-data-distill/distill.py   # or skip: sample jsonl included
+python 02-finetune/qlora_train.py --smoke
+python 02-finetune/qlora_train.py
+python 03-eval/eval_judge.py
+python 03-eval/app_compare.py                   # http://127.0.0.1:7860
+```
+
+### Structure
+```
+01-data-distill/   product_profile.json · distill.py · customer_service.jsonl
+02-finetune/       qlora_train.py · download_model.py
+03-eval/           eval_judge.py · app_compare.py · eval_questions.jsonl
+PREPARE.md         mirrors / environment / model setup / 30-min live plan
+requirements.lock.txt   pinned dependency versions
+```
+
+### Compliance & positioning
+- **Method**: data distillation + fine-tuning, *not* pretraining a tiny model from scratch (that's MiniMind's route). We borrow an open-source teacher to *make data*, then fine-tune a usable product model on consumer hardware.
+- **Compliance-first**: the product model uses only open-source bases; closed commercial APIs are used solely to generate training data, never baked into the product model.
+- **Bring your own product**: swap `01-data-distill/product_profile.json` with your docs and rerun distill → fine-tune.
+
+### China network notes
+Dependencies via **Tsinghua pip mirror**; models via **ModelScope** (`MODELSCOPE_ENDPOINT=https://modelscope.cn`, no proxy needed). See "零、国内镜像速查" in `PREPARE.md`.
 
 ---
 
